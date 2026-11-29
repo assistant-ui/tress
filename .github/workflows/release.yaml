@@ -46,6 +46,7 @@ jobs:
           name: harness-host-runtime
           path: packages/harness-host/dist
           if-no-files-found: error
+          retention-days: 1
 
   build:
     needs: runtime
@@ -114,6 +115,7 @@ jobs:
           name: tress-${{ matrix.target }}
           path: dist/tress-*
           if-no-files-found: error
+          retention-days: 1
 
   publish:
     needs: build
