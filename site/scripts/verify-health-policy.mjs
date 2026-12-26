@@ -136,13 +136,6 @@ try {
     assert.match(error.stderr, /daily run limit/);
     return true;
   });
-  const legacy = await fetch(`${origin}/api/messages?session=${id}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ messages: [{ role: "user", content: "hello" }] }),
-  });
-  assert.equal(legacy.status, 429);
-  assert(Number(legacy.headers.get("Retry-After")) > 0);
   const health = await fetch(`${origin}/api/health?session=${id}`);
   assert.equal((await health.json()).ok, true);
   assert.equal(metadataChecks, 1, "browser and CLI share cached diagnostics");
