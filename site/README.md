@@ -435,9 +435,8 @@ are pruned during admission. Database failures deny new runs rather than
 bypassing limits. Archive, rename, reconnect, and `/clear` do not reset budgets.
 
 Budgets are reserved before model execution, so failed attempts and backend
-retries count too. Every paid call through the legacy `/api/messages` route,
-including its old key probe, also consumes a run admission. A 429 response
-includes `Retry-After`; it never switches the client to a personal key.
+retries count too. A 429 response includes `Retry-After`; it never switches the
+client to a personal key.
 Anonymous visitors can obtain another identity, so the host-wide budget is the
 shared ceiling. Accounts and billing are separate integrations.
 
